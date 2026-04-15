@@ -26,7 +26,13 @@ TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIR
 WSGI_APPLICATION = 'src.wsgi.application'
 
 import dj_database_url
-DATABASES = {'default': dj_database_url.config(default=f'postgres://postgres:postgres@localhost:5432/purarepa_db', conn_max_age=600, ssl_require=not DEBUG)}
+# DATABASES = {'default': dj_database_url.config(default=f'postgres://postgres:postgres@localhost:5432/purarepa_db', conn_max_age=600, ssl_require=not DEBUG)}
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+}
 
 AUTH_PASSWORD_VALIDATORS = [{'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'}, {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'}]
 LANGUAGE_CODE, TIME_ZONE = 'es-co', 'America/Bogota'
